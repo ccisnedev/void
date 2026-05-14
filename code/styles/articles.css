@@ -1,0 +1,260 @@
+/* ============================================================
+   CCISNE Design System — articles.css
+   Prose styling for long-form technical articles
+   Requires: base.css loaded first
+   ============================================================ */
+
+/* --- Article Container --- */
+.article {
+  max-width: var(--content-width);
+  margin-inline: auto;
+  padding: var(--space-2xl) var(--page-padding);
+}
+
+/* --- Article Header --- */
+.article-header {
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.article-header h1 {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-sm);
+  color: var(--color-accent);
+}
+
+.article-header .subtitle {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+.article-meta time::before {
+  content: '⟩ ';
+  color: var(--color-accent);
+}
+
+.article-meta .tag {
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-accent-glow);
+  color: var(--color-accent);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- Prose Body --- */
+.article-body > * + * {
+  margin-top: var(--space-lg);
+}
+
+.article-body h2 {
+  font-size: var(--text-2xl);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.article-body h3 {
+  font-size: var(--text-xl);
+  margin-top: var(--space-xl);
+  color: var(--color-text);
+}
+
+.article-body h4 {
+  font-size: var(--text-lg);
+  margin-top: var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.article-body p {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+/* --- Links --- */
+.article-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--color-accent-dim);
+  transition: text-decoration-color var(--transition);
+}
+
+.article-body a:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* --- Lists --- */
+.article-body ul,
+.article-body ol {
+  padding-left: var(--space-lg);
+}
+
+.article-body li {
+  line-height: 1.75;
+}
+
+.article-body li + li {
+  margin-top: var(--space-sm);
+}
+
+.article-body ul li::marker {
+  color: var(--color-accent);
+}
+
+.article-body ol li::marker {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* --- Inline Code --- */
+.article-body code {
+  padding: 0.15em 0.4em;
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-code-text);
+  font-size: 0.88em;
+  word-break: break-word;
+}
+
+/* --- Code Blocks --- */
+.article-body pre {
+  padding: var(--space-lg);
+  background: var(--color-bg-inset);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.article-body pre code {
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: var(--text-sm);
+  word-break: normal;
+}
+
+/* --- Blockquotes --- */
+.article-body blockquote {
+  padding: var(--space-md) var(--space-lg);
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-accent-glow);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+.article-body blockquote p {
+  color: var(--color-text-muted);
+}
+
+/* --- Images & Figures --- */
+.article-body img {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.article-body figure {
+  margin: var(--space-xl) 0;
+}
+
+.article-body figcaption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  text-align: center;
+}
+
+/* --- Horizontal Rule --- */
+.article-body hr {
+  border: none;
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-2xl) 0;
+}
+
+/* --- Tables --- */
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  overflow-x: auto;
+  display: block;
+}
+
+.article-body th,
+.article-body td {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.article-body th {
+  background: var(--color-bg-elevated);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.article-body tr:nth-child(even) td {
+  background: var(--color-bg-elevated);
+}
+
+/* --- Callout Boxes --- */
+.callout {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  margin: var(--space-lg) 0;
+}
+
+.callout-title {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+  color: var(--color-accent);
+}
+
+/* --- Article Footer --- */
+.article-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+  .article {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .article-header h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .article-meta {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}
